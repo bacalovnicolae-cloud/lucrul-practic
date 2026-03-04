@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cyber Arena Survival - Joc Interactiv</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="header">
+        <h1>⚔️ CYBER ARENA SURVIVAL ⚔️</h1>
+        <button id="modeToggle" class="mode-toggle" title="Comutare mod Dark/Neon">🌙</button>
+    </header>
+
+    <main class="main-container">
+        <!-- MENU PRINCIPAL -->
+        <div id="menuPanel" class="menu-panel">
+            <div class="menu-content">
+                <h2>MENU PRINCIPAL</h2>
+                <div class="menu-buttons">
+                    <button id="startBtn" class="menu-btn btn-start">▶ START JOC</button>
+                    <button id="instructionsBtn" class="menu-btn btn-instructions">📖 INSTRUCȚIUNI</button>
+                    <button id="leaderboardBtn" class="menu-btn btn-leaderboard">🏆 TOP SCORURI</button>
+                </div>
+                <div class="difficulty-selector">
+                    <label>Dificultate:</label>
+                    <select id="difficultySelect">
+                        <option value="easy">Ușoară</option>
+                        <option value="normal" selected>Normală</option>
+                        <option value="hard">Grea</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <!-- INSTRUCȚIUNI -->
+        <div id="instructionsPanel" class="instructions-panel hidden">
+            <div class="instructions-content">
+                <button class="close-btn" onclick="document.getElementById('instructionsPanel').classList.add('hidden')">&times;</button>
+                <h2>📖 INSTRUCȚIUNI JOC</h2>
+                <div class="instructions-list">
+                    <h3>Mișcare:</h3>
+                    <p><kbd>W</kbd> / <kbd>↑</kbd> Sus | <kbd>A</kbd> / <kbd>←</kbd> Stânga | <kbd>S</kbd> / <kbd>↓</kbd> Jos | <kbd>D</kbd> / <kbd>→</kbd> Dreapta</p>
+                    
+                    <h3>Acțiuni:</h3>
+                    <p><kbd>SPACE</kbd> Trageți | <kbd>P</kbd> Pauză | <kbd>M</kbd> Sunet (on/off)</p>
+                    
+                    <h3>Obiectiv:</h3>
+                    <p>Distruiți inamicii și supraviețuiți cât mai mult! Scorul crește exponențial cu fiecare nivel.</p>
+                    
+                    <h3>Mecanici:</h3>
+                    <p>💛 Colecționați power-up-uri pentru a regenera vieți și a crește puterea de foc!</p>
+                    <p>⭐ Fiecare 5 inamici dărâmați = inimă bonus</p>
+                    <p>🔴 Boss-uri pericolosi apar după nivelul 3!</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- LEADERBOARD -->
+        <div id="leaderboardPanel" class="leaderboard-panel hidden">
+            <div class="leaderboard-content">
+                <button class="close-btn" onclick="document.getElementById('leaderboardPanel').classList.add('hidden')">&times;</button>
+                <h2>🏆 TOP 10 SCORURI</h2>
+                <div id="leaderboardList" class="leaderboard-list">
+                    <p>Niciun scor salvat. Joacă jocul pentru a apărea aici!</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- JOC -->
+        <section class="game-section">
+            <div class="game-info">
+                <div class="info-group">
+                    <span class="label">SCOR:</span>
+                    <span id="score" class="value">0</span>
+                </div>
+                <div class="info-group">
+                    <span class="label">NIVEL:</span>
+                    <span id="level" class="value">1</span>
+                </div>
+                <div class="info-group">
+                    <span class="label">TIMP:</span>
+                    <span id="timer" class="value">0:00</span>
+                </div>
+                <div class="info-group">
+                    <span class="label">FPS:</span>
+                    <span id="fps" class="value">60</span>
+                </div>
+                <div class="info-group">
+                    <span class="label">INAMICI:</span>
+                    <span id="enemyCount" class="value">0</span>
+                </div>
+            </div>
+
+            <!-- HP BAR -->
+            <div class="hp-container">
+                <div class="hp-bar-background">
+                    <div id="hpBar" class="hp-bar"></div>
+                </div>
+                <span id="hpText" class="hp-text">100 / 100</span>
+            </div>
+
+            <!-- CANVAS -->
+            <canvas id="gameCanvas"></canvas>
+
+            <!-- MESAJE JOC -->
+            <div id="gameMessage" class="game-message hidden"></div>
+
+            <!-- CONTROALE JOC -->
+            <div class="game-controls">
+                <button id="pauseBtn" class="control-btn btn-pause">⏸ PAUZĂ</button>
+                <button id="soundBtn" class="control-btn btn-sound">🔊 SUNET ON</button>
+                <button id="menuBtn" class="control-btn btn-menu">↩ MENIU</button>
+            </div>
+        </section>
+
+        <!-- GAME OVER PANEL -->
+        <div id="gameOverPanel" class="game-over-panel hidden">
+            <div class="game-over-content">
+                <h2>GAME OVER!</h2>
+                <div class="final-stats">
+                    <p>Scor Final: <strong id="finalScore">0</strong></p>
+                    <p>Nivel Atins: <strong id="finalLevel">1</strong></p>
+                    <p>Timp Jucat: <strong id="finalTime">0:00</strong></p>
+                    <p>Inamici Dărâmați: <strong id="enemiesKilled">0</strong></p>
+                </div>
+                <div class="game-over-buttons">
+                    <button id="restartBtn" class="menu-btn btn-restart">🔄 RESTART</button>
+                    <button id="mainMenuBtn" class="menu-btn btn-main-menu">↩ MENIU PRINCIPAL</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- PAUSE PANEL -->
+        <div id="pausePanel" class="pause-panel hidden">
+            <div class="pause-content">
+                <h2>PAUZĂ</h2>
+                <p>Scor: <span id="pauseScore">0</span> | Nivel: <span id="pauseLevel">1</span></p>
+                <div class="pause-buttons">
+                    <button id="resumeBtn" class="menu-btn btn-resume">▶ CONTINUĂ</button>
+                    <button id="pauseMenuBtn" class="menu-btn btn-pause-menu">↩ MENIU</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2026 Cyber Arena Survival | Joc 2D cu Canvas HTML5</p>
+    </footer>
+
+    <script src="game.js"></script>
+</body>
+</html>
